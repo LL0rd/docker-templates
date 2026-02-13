@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>BadPing</Name>
+  <Repository>ll0rd/badping</Repository>
+  <Registry>https://hub.docker.com/r/ll0rd/badping</Registry>
+  <Branch>
+    <Tag>latest</Tag>
+    <TagDescription>Latest stable release</TagDescription>
+  </Branch>
+  <Network>host</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/LL0rd/badping/issues</Support>
+  <Project>https://github.com/LL0rd/badping</Project>
+  <Overview>BadPing is a network monitoring tool that continuously pings devices on your network via ICMP and ARP to track latency, packet loss, and device availability. It helps you find flaky network gear by monitoring every hop — routers, switches, access points, cameras, and more.&#xD;
+&#xD;
+Features:&#xD;
+- ICMP and ARP ping monitoring (separately or both at once)&#xD;
+- Configurable intervals down to 10ms&#xD;
+- Interactive latency charts with zoom and pan&#xD;
+- Packet loss tracking over 6h / 12h / 24h / 48h windows&#xD;
+- Auto-discovery of devices on your subnet via ARP scan&#xD;
+- Device fingerprinting with nmap (OS, manufacturer, open ports)&#xD;
+- Notifications when devices go down or recover&#xD;
+- CSV data export&#xD;
+- Dark and light themes&#xD;
+&#xD;
+Requires NET_RAW and NET_ADMIN capabilities for ICMP and ARP. Use Host networking for ARP to work on your local subnet. For best performance on Unraid, map the data path to /mnt/cache/appdata/badping instead of /mnt/user/appdata/badping.</Overview>
+  <Category>Network:Management Tools:</Category>
+  <WebUI>http://[IP]:8765</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/LL0rd/docker-templates/main/badping.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/LL0rd/badping/main/frontend/public/favicon.svg</Icon>
+  <ExtraParams>--cap-add=NET_RAW --cap-add=NET_ADMIN</ExtraParams>
+  <Description>Network monitoring tool that pings devices via ICMP and ARP to track latency and packet loss. Helps diagnose intermittent network issues by monitoring every device on your network.</Description>
+  <Config Name="Data Path" Target="/data" Default="/mnt/cache/appdata/badping" Mode="rw" Description="Database and application data. Use cache drive for best SQLite performance." Type="Path" Display="always" Required="true">/mnt/cache/appdata/badping</Config>
+  <Config Name="Default Ping Interval" Target="BADPING_DEFAULT_INTERVAL" Default="1.0" Description="Default seconds between pings (0.01, 0.1, or 1.0)" Type="Variable" Display="advanced" Required="false"/>
+  <Config Name="Data Retention Days" Target="BADPING_DEFAULT_RETENTION_DAYS" Default="14" Description="How many days of ping data to keep per device" Type="Variable" Display="advanced" Required="false"/>
+  <Config Name="Degraded Loss Threshold" Target="BADPING_DEGRADED_LOSS_PCT" Default="5.0" Description="Packet loss percentage to mark device as degraded" Type="Variable" Display="advanced" Required="false"/>
+  <Config Name="Offline Timeout" Target="BADPING_OFFLINE_LOSS_SECONDS" Default="30" Description="Seconds of 100% packet loss before marking device offline" Type="Variable" Display="advanced" Required="false"/>
+</Container>
